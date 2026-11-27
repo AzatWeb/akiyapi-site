@@ -494,9 +494,11 @@ def page_home():
         srcset, src = sources(key)
         active = " is-active" if i == 0 else ""
         if i == 0:
-            im = f'<img src="{src}" srcset="{srcset}" sizes="100vw" alt="" width="{w}" height="{h}" fetchpriority="high" decoding="async">'
+            im = (f'<img class="hero__bg" src="{src}" srcset="{srcset}" sizes="100vw" alt="" width="{w}" height="{h}" decoding="async">'
+                  f'<img class="hero__img" src="{src}" srcset="{srcset}" sizes="100vw" alt="" width="{w}" height="{h}" fetchpriority="high" decoding="async">')
         else:
-            im = f'<img data-src="{src}" data-srcset="{srcset}" sizes="100vw" alt="" width="{w}" height="{h}" decoding="async">'
+            im = (f'<img class="hero__bg" data-src="{src}" data-srcset="{srcset}" sizes="100vw" alt="" width="{w}" height="{h}" decoding="async">'
+                  f'<img class="hero__img" data-src="{src}" data-srcset="{srcset}" sizes="100vw" alt="" width="{w}" height="{h}" decoding="async">')
         slides.append(f'<a class="hero__slide{active}" href="{P_PROJ}{slug}/" tabindex="-1" aria-hidden="true" '
                       f'data-title="{e(title)}" data-sub="{e(sub)}">{im}</a>')
         dots.append(f'<button class="hero__dot{active}" type="button" aria-label="Görsel {i + 1}: {e(title)}" '

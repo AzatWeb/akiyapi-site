@@ -52,11 +52,11 @@
     let current = 0, timer = null, userPaused = reduceMotion, hoverPaused = false;
 
     const load = (slide) => {
-      const img = $("img[data-src]", slide);
-      if (!img) return;
-      if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-      img.src = img.dataset.src;
-      img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
+      $$("img[data-src]", slide).forEach((img) => {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        img.removeAttribute("data-src"); img.removeAttribute("data-srcset");
+      });
     };
     const go = (i) => {
       i = (i + slides.length) % slides.length;
