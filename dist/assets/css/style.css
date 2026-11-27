@@ -159,7 +159,7 @@ address { font-style: normal; }
 .burger span { display: block; width: 26px; height: 1.5px; background: currentColor; transition: transform .3s var(--ease); }
 .burger[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
 .burger[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-.mobile-menu { position: fixed; inset: var(--header-h) 0 0; display: flex; flex-direction: column; background: rgba(20,20,18,.98); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s; overflow-y: auto; }
+.mobile-menu { position: fixed; inset: var(--header-h) 0 0; z-index: 59; color: #fff; display: flex; flex-direction: column; background: rgba(20,20,18,.98); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s linear .25s; overflow-y: auto; }
 .mobile-menu.is-open { opacity: 1; visibility: visible; transition: opacity .25s; }
 .mobile-menu__nav { display: flex; flex-direction: column; padding-top: 12px; }
 .mobile-menu__nav a { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line-dark); font-size: 1.05rem; font-weight: 500; }
@@ -231,6 +231,17 @@ address { font-style: normal; }
   .hero__chips li { min-height: 32px; padding: 0 12px; font-size: .6875rem; }
 }
 @media (max-width: 539px) and (max-height: 700px) { .hero__chips { display: none; } }
+/* Mobil: fotoğraf tam görünür (16:9), metin altında */
+@media (max-width: 767px) {
+  .hero { min-height: 0; grid-template-rows: auto auto auto; padding-top: var(--header-h); }
+  .hero__slides { position: relative; inset: auto; z-index: 0; grid-row: 1; aspect-ratio: 16 / 9; }
+  .hero__shade { display: none; }
+  .hero__content { grid-row: 2; align-self: start; padding-top: 28px; padding-bottom: 12px; }
+  .hero__bar { grid-row: 3; }
+  .hero__title { font-size: clamp(1.9rem, 7.6vw, 2.6rem); margin-bottom: 18px; }
+  .hero .eyebrow { margin-bottom: 16px; }
+  .hero__chips { display: none; }
+}
 
 /* ---------- 8. İç sayfa hero ---------- */
 .page-hero { position: relative; isolation: isolate; background: var(--charcoal); color: #fff; }

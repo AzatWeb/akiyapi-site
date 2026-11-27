@@ -223,11 +223,11 @@ def header(path):
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menüyü aç"><span></span><span></span></button>
     </div>
   </div>
-  <div class="mobile-menu" id="mobile-menu" inert>
-    <nav class="container mobile-menu__nav" aria-label="Mobil menü">{mlinks}</nav>
-    {foot}
-  </div>
-</header>'''
+</header>
+<div class="mobile-menu" id="mobile-menu" inert>
+  <nav class="container mobile-menu__nav" aria-label="Mobil menü">{mlinks}</nav>
+  {foot}
+</div>'''
 
 
 def footer():
