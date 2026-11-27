@@ -1,0 +1,62 @@
+<!-- TODO: replace with generated/real image — taş/beton yüzeyde ışık ve gölge, cephe detayı (insansız, düşük kontrast) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Beton cephe üzerinde ışık ve gölge (geçici görsel)">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9d5ce"/>
+      <stop offset=".55" stop-color="#c7c2b9"/>
+      <stop offset="1" stop-color="#b3ada3"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6e2dc"/>
+      <stop offset=".45" stop-color="#d3cec6"/>
+      <stop offset="1" stop-color="#a9a399"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fffdf8" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .40  0 0 0 0 .37  0 0 0 .55 0"/>
+    </filter>
+    <filter id="pores" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency=".018 .006" numOctaves="2" seed="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .3  0 0 0 0 .29  0 0 0 0 .27  0 0 0 .18 0"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="softer"><feGaussianBlur stdDeviation="40"/></filter>
+  </defs>
+
+  <!-- brüt beton zemin -->
+  <rect width="800" height="1000" fill="url(#base)"/>
+  <rect width="800" height="1000" filter="url(#pores)"/>
+  <!-- kalıp izleri -->
+  <g stroke="#8f897f" stroke-opacity=".16" stroke-width="1.2">
+    <path d="M0 160H800M0 330H800M0 500H800M0 670H800M0 840H800"/>
+  </g>
+  <g fill="#7d776d" fill-opacity=".16">
+    <circle cx="96" cy="245" r="3"/><circle cx="304" cy="245" r="3"/><circle cx="96" cy="585" r="3"/><circle cx="304" cy="585" r="3"/><circle cx="96" cy="925" r="3"/><circle cx="304" cy="925" r="3"/>
+  </g>
+
+  <!-- dikey cephe lamelleri -->
+  <g>
+    <rect x="430" y="0" width="54" height="1000" fill="url(#fin)"/>
+    <rect x="540" y="0" width="54" height="1000" fill="url(#fin)"/>
+    <rect x="650" y="0" width="54" height="1000" fill="url(#fin)"/>
+    <rect x="760" y="0" width="54" height="1000" fill="url(#fin)"/>
+  </g>
+  <!-- lamel gölgeleri -->
+  <g fill="#5f5a52" fill-opacity=".22" filter="url(#soft)">
+    <polygon points="484,0 540,0 470,1000 414,1000"/>
+    <polygon points="594,0 650,0 580,1000 524,1000"/>
+    <polygon points="704,0 760,0 690,1000 634,1000"/>
+  </g>
+
+  <!-- çapraz gün ışığı -->
+  <polygon points="-80,120 520,-60 760,240 60,620" fill="url(#shaft)" filter="url(#softer)"/>
+  <!-- geniş gölge kütlesi -->
+  <polygon points="0,700 800,420 800,1000 0,1000" fill="#4e4a43" fill-opacity=".16" filter="url(#softer)"/>
+
+  <!-- ince doku -->
+  <rect width="800" height="1000" filter="url(#grain)" opacity=".5"/>
+</svg>
