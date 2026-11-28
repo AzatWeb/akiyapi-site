@@ -230,19 +230,18 @@ def header(path):
 </div>'''
 
 
-def footer():
+def footer(cta=True):
     svc = "".join(f'<li><a href="{P_SVC}{s}/">{e(SVC[s]["name"])}</a></li>' for s in KEY_SERVICES)
     reg = "".join(f'<li><a href="{P_REG}{r}/">{e(REG[r]["name"])}</a></li>' for r in KEY_REGIONS)
     corp = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in
                    [(P_ABOUT, "Hakkımızda"), (P_PROJ, "Projeler"), (P_BLOG, "Rehber"), (P_FAQ, "SSS"), (P_CONTACT, "İletişim")])
     fab = (f'<a class="fab" href="{wa_link()}" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">'
            f'{icon("wa")}<span>WhatsApp</span></a>') if HAS_WA else ""
+    top = (f'<div class="footer-top"><p class="footer-top__title">Projenizi konuşalım</p>'
+           f'<a class="btn btn--gold" href="{P_CONTACT}">Keşif Randevusu{icon("arrow")}</a></div>') if cta else ""
     return f'''<footer class="site-footer">
   <div class="container">
-    <div class="footer-top">
-      <p class="footer-top__title">Projenizi konuşalım</p>
-      <a class="btn btn--gold" href="{P_CONTACT}">Keşif Randevusu{icon("arrow")}</a>
-    </div>
+    {top}
     <div class="footer-grid">
       <div class="footer-brand">
         {logo()}
@@ -287,7 +286,7 @@ def org_ld():
     return ld
 
 
-def layout(path, title, desc, body, og_img="zsa", ld=None, preload=""):
+def layout(path, title, desc, body, og_img="zsa", ld=None, preload="", footer_cta=True):
     ld_all = [org_ld()] + (ld or [])
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld_all)
     canonical = SITE["domain"] + path
@@ -325,7 +324,7 @@ def layout(path, title, desc, body, og_img="zsa", ld=None, preload=""):
 <main id="main">
 {body}
 </main>
-{footer()}
+{footer(footer_cta)}
 <script src="/assets/js/main.js?v={ASSET_VER}" defer></script>
 </body>
 </html>'''
@@ -539,13 +538,12 @@ def page_home():
   </div>
 </section>'''
 
-    works = "".join(work_card(p, sizes="(min-width: 768px) 560px, 100vw") for p in PROJECTS)
-    if len(PROJECTS) % 2:
-        works += work_cta_card()
+    works = "".join(work_card(p, sizes=("(min-width: 1280px) 1104px, 100vw" if i == 0 else "(min-width: 768px) 540px, 100vw"))
+                    for i, p in enumerate(PROJECTS))
     projects = f'''<section class="section section--dark" id="projeler">
   <div class="container">
     <div class="section-title">{eyebrow("Projelerimiz")}<h2>Tamamlanan<br>Çalışmalarımız</h2></div>
-    <div class="works works--stagger">{works}</div>
+    <div class="works works--feature">{works}</div>
     <div class="center-actions">
       <a class="btn btn--gold" href="{P_CONTACT}">Projenizi Konuşalım</a>
       <a class="btn btn--outline-light" href="{P_PROJ}">Tüm Projeleri Gör</a>
@@ -574,15 +572,16 @@ def page_home():
     RN = {r["slug"]: r["name"] for r in REGIONS}
     top = ["istanbul-geneli", "zekeriyakoy", "besiktas", "gokturk","tarabya", "uskumrukoy"]
     ritems = [(f'{P_REG}{r}/', RN[r]) for r in top if r in RN]
-    regions = f'''<section class="section section--cream" id="bolgeler">
+    regions = f'''<section class="section section--paper" id="bolgeler">
   <div class="container regions-m">
-    <div class="regions-m__head reveal">
+    <figure class="regions-m__media reveal">{img("trio-on", "Zekeriyaköy'de Akı Yapı konut projesi", sizes="(min-width: 900px) 540px, 100vw", cls="regions-m__img")}</figure>
+    <div class="regions-m__body reveal">
       {eyebrow("Hizmet Bölgelerimiz")}
       <h2>İstanbul genelinde hizmet</h2>
-      <p>Her bölgenin yapı dokusuna uygun çözümler.</p>
+      <p class="regions-m__lead">Her bölgenin yapı dokusuna uygun çözümler.</p>
+      {link_list(ritems, "link-list link-list--2col")}
       <a class="text-link" href="{P_REG}">Tüm bölgeler {icon("arrow")}</a>
     </div>
-    <div class="regions-m__list reveal">{link_list(ritems, "link-list link-list--2col")}</div>
   </div>
 </section>'''
 
@@ -592,25 +591,15 @@ def page_home():
         items = "".join(f'<figure class="review"><blockquote>“{e(t)}”</blockquote><figcaption>{e(n)} · {e(c)}</figcaption></figure>' for n, c, t in REVIEWS)
         reviews = f'<section class="section section--paper"><div class="container"><h2>Müşterilerimiz ne diyor?</h2><div class="reviews">{items}</div></div></section>'
 
-    addr = f'{e(SITE["address_1"])}<br><small>{e(SITE["address_2"])}</small>' if HAS_ADDR else ph("Adres bilgisi eklenecek")
-    contact = f'''<section class="section section--paper" id="iletisim">
-  <div class="container contact-m">
-    <div class="contact-m__info reveal">
-      {eyebrow("İletişim")}
-      <h2 class="h-xl">Projenizi<br>Konuşalım</h2>
-      <p class="contact-m__lead">Yeni bir yapı ya da renovasyon mu planlıyorsunuz? Kapsamı konuşup <strong>keşif için bir gün</strong> belirleyelim.</p>
-      <ul class="info-list" role="list">
-        <li><span class="info-list__icon">{icon("phone")}</span><div><span class="info-list__label">Telefon / WhatsApp</span><span class="info-list__value">{phone_link()}</span></div></li>
-        <li><span class="info-list__icon">{icon("pin")}</span><div><span class="info-list__label">Adres</span><span class="info-list__value">{addr}</span></div></li>
-        <li><span class="info-list__icon">{icon("mail")}</span><div><span class="info-list__label">E-posta</span><span class="info-list__value">{mail_link()}</span></div></li>
-      </ul>
-      <a class="btn btn--dark" href="{P_CONTACT}">İletişime Geçin{icon("arrow")}</a>
-    </div>
-    <div class="contact-m__side reveal">
-      <div class="map map--card">
-        <img src="{PLACEHOLDER}" alt="" width="800" height="1000" loading="lazy" decoding="async">
-        <span class="map__btn map__btn--ph">{icon("map")}<span>Harita eklenecek</span></span><!-- TODO: replace with real material from client — harita adresi -->
-      </div>
+    contact = f'''<section class="closing" id="iletisim">
+  {img("trio", "", sizes="100vw", cls="closing__img")}
+  <div class="container closing__inner reveal">
+    {eyebrow("İletişim")}
+    <h2>Projenizi Konuşalım</h2>
+    <p>Yeni bir yapı ya da renovasyon mu planlıyorsunuz? Kapsamı konuşup keşif için bir gün belirleyelim.</p>
+    <div class="closing__actions">
+      <a class="btn btn--gold" href="{P_CONTACT}">Keşif Randevusu{icon("arrow")}</a>
+      <a class="btn btn--outline-light" href="{P_PROJ}">Projelerimiz</a>
     </div>
   </div>
 </section>'''
@@ -619,7 +608,7 @@ def page_home():
     body = hero + projects + services + regions + reviews + contact
     return layout("/", "Akı Yapı İnşaat | Mimari Proje, Tadilat ve Renovasyon — İstanbul",
                   "Akı Yapı İnşaat: İstanbul'da mimari proje, tadilat ve renovasyon, ruhsat işlemleri ve anahtar teslim uygulama — tek ekip, şeffaf süreç.",
-                  body, preload=preload)
+                  body, preload=preload, footer_cta=False)
 
 
 def page_projects():
