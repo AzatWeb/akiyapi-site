@@ -570,37 +570,19 @@ def page_home():
   </div>
 </section>'''
 
-    seo = f'''<section class="section section--paper" id="sss">
-  <div class="container seo-faq">
-    <div class="seo-faq__text reveal">
-      {eyebrow("Akı Yapı İnşaat")}
-      <h2>İstanbul'da mimarlık, tadilat ve renovasyon</h2>
-      <div class="prose">
-        <p>{e(HOME_INTRO)}</p>
-        <p>Süreç keşifle başlar; ardından <a href="{P_SVC}mimari-proje/">mimari proje</a> ve <a href="{P_SVC}3d-gorsellestirme/">3D görseller</a> hazırlanır. <a href="{P_SVC}ruhsat-yasal-islemler/">Ruhsat ve yasal işlemler</a> sizin adınıza takip edilir; <a href="{P_SVC}tadilat-renovasyon/">tadilat ve renovasyon</a> işleri tek planda yürür.</p>
-        <p>Nereden başlayacağınıza karar veremiyorsanız <a href="{P_PROJ}">projelerimiz</a> ve <a href="{P_BLOG}">rehber yazılarımız</a> iyi bir başlangıç. Bölgenize özel bilgiler için <a href="{P_REG}">hizmet bölgeleri</a> sayfasına bakın.</p>
-      </div>
-    </div>
-    <div class="seo-faq__faq reveal">
-      <h3 class="seo-faq__title">Sık sorulan sorular</h3>
-      {faq_list(FAQ_HOME)}
-      <p class="seo-faq__more">Daha fazlası için <a href="{P_FAQ}">sıkça sorulan sorular</a> sayfamıza bakın.</p>
-    </div>
-  </div>
-</section>'''
 
-    rgroups = []
-    for gkey, gname, _ in REGION_GROUPS:
-        chips = "".join(f'<a class="chip" href="{P_REG}{r["slug"]}/">{e(r["name"])}</a>' for r in REGIONS if r["group"] == gkey)
-        rgroups.append(f'<div class="chip-group reveal"><h3 class="chip-group__title">{e(gname)}</h3><div class="chips">{chips}</div></div>')
+    RN = {r["slug"]: r["name"] for r in REGIONS}
+    top = ["istanbul-geneli", "zekeriyakoy", "besiktas", "gokturk","tarabya", "uskumrukoy"]
+    ritems = [(f'{P_REG}{r}/', RN[r]) for r in top if r in RN]
     regions = f'''<section class="section section--cream" id="bolgeler">
-  <div class="container">
-    <div class="section-title section-title--text">
+  <div class="container regions-m">
+    <div class="regions-m__head reveal">
       {eyebrow("Hizmet Bölgelerimiz")}
-      <h2>İstanbul'un her bölgesinde mimarlık ve renovasyon</h2>
-      <p>Her bölgenin yapı stoku farklı: Zekeriyaköy'de bahçeli villalar, Boğaz hattında izin süreçleri özen isteyen yapılar, merkezde deprem güvenliği öncelikli apartmanlar. Uygulama planını bulunduğunuz bölgeye göre kuruyoruz.</p>
+      <h2>İstanbul genelinde hizmet</h2>
+      <p>Her bölgenin yapı dokusuna uygun çözümler.</p>
+      <a class="text-link" href="{P_REG}">Tüm bölgeler {icon("arrow")}</a>
     </div>
-    <div class="chip-groups chip-groups--stack">{"".join(rgroups)}</div>
+    <div class="regions-m__list reveal">{link_list(ritems, "link-list link-list--2col")}</div>
   </div>
 </section>'''
 
@@ -610,7 +592,6 @@ def page_home():
         items = "".join(f'<figure class="review"><blockquote>“{e(t)}”</blockquote><figcaption>{e(n)} · {e(c)}</figcaption></figure>' for n, c, t in REVIEWS)
         reviews = f'<section class="section section--paper"><div class="container"><h2>Müşterilerimiz ne diyor?</h2><div class="reviews">{items}</div></div></section>'
 
-    hours = e(SITE["hours"]) if SITE.get("hours") else ph("Yakında eklenecek")
     addr = f'{e(SITE["address_1"])}<br><small>{e(SITE["address_2"])}</small>' if HAS_ADDR else ph("Adres bilgisi eklenecek")
     contact = f'''<section class="section section--paper" id="iletisim">
   <div class="container contact-m">
@@ -623,28 +604,22 @@ def page_home():
         <li><span class="info-list__icon">{icon("pin")}</span><div><span class="info-list__label">Adres</span><span class="info-list__value">{addr}</span></div></li>
         <li><span class="info-list__icon">{icon("mail")}</span><div><span class="info-list__label">E-posta</span><span class="info-list__value">{mail_link()}</span></div></li>
       </ul>
+      <a class="btn btn--dark" href="{P_CONTACT}">İletişime Geçin{icon("arrow")}</a>
     </div>
     <div class="contact-m__side reveal">
-      <div class="invite">
-        <h3>Keşif Talebi</h3>
-        <p>Yapınızı ya da arsanızı yerinde incelemek için sizinle iletişime geçelim.</p>
-        <ol class="invite__steps" role="list"><li><span>01</span>Kapsamı birlikte konuşalım</li><li><span>02</span>Keşif gününü belirleyelim</li></ol>
-        <a class="btn btn--dark btn--block" href="{P_CONTACT}">Keşif Formuna Git{icon("arrow")}</a>
-      </div>
       <div class="map map--card">
         <img src="{PLACEHOLDER}" alt="" width="800" height="1000" loading="lazy" decoding="async">
         <span class="map__btn map__btn--ph">{icon("map")}<span>Harita eklenecek</span></span><!-- TODO: replace with real material from client — harita adresi -->
       </div>
-      <p class="contact-m__hours">Çalışma saatleri: {hours}</p>
     </div>
   </div>
 </section>'''
 
     preload = f'<link rel="preload" as="image" href="{first_src}" imagesrcset="{first_srcset}" imagesizes="100vw" fetchpriority="high">'
-    body = hero + projects + services + seo + regions + reviews + contact
+    body = hero + projects + services + regions + reviews + contact
     return layout("/", "Akı Yapı İnşaat | Mimari Proje, Tadilat ve Renovasyon — İstanbul",
                   "Akı Yapı İnşaat: İstanbul'da mimari proje, tadilat ve renovasyon, ruhsat işlemleri ve anahtar teslim uygulama — tek ekip, şeffaf süreç.",
-                  body, ld=[faq_ld(FAQ_HOME)], preload=preload)
+                  body, preload=preload)
 
 
 def page_projects():

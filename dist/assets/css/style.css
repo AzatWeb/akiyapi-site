@@ -586,3 +586,14 @@ address { font-style: normal; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Ana sayfa: sade bölgeler ---------- */
+.regions-m { display: grid; gap: 28px; }
+.regions-m__head h2 { margin-bottom: 12px; }
+.regions-m__head p { color: var(--muted); margin-bottom: 18px; }
+.text-link { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+.text-link svg { width: 15px; height: 15px; transition: transform .2s var(--ease); }
+.text-link:hover svg { transform: translateX(4px); }
+.regions-m__list .link-list li:first-child a { font-weight: 600; }
+@media (min-width: 900px) { .regions-m { grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; } }
+.contact-m__info > .btn { margin-top: 28px; }
