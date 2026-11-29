@@ -336,8 +336,6 @@ address { font-style: normal; }
 .rows-group__media { position: relative; margin: 16px 0 24px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--cream); }
 .rows-group__img { width: 100%; height: 100%; object-fit: cover; }
 .rows-group__img { filter: saturate(.9); }
-.rows-group__credit { position: absolute; right: 0; bottom: 0; padding: 4px 10px; background: rgba(20,20,18,.45); color: rgba(255,255,255,.85); font-size: .6875rem; letter-spacing: .02em; }
-.rows-group__credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (min-width: 768px) { .rows-group__media { aspect-ratio: 21 / 8; } }
 .rows-group__desc { margin: 0 0 24px; color: var(--muted); }
 .rows { display: grid; gap: 12px; }

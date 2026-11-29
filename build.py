@@ -705,8 +705,7 @@ def page_services():
     def gfig(gkey):
         k, alt, author, handle = gimg[gkey]
         return (f'<figure class="rows-group__media">{img(k, alt, sizes="(min-width: 1280px) 1104px, 100vw", cls="rows-group__img")}'
-                f'<figcaption class="rows-group__credit">Fotoğraf: <a href="https://unsplash.com/@{handle}?utm_source=akiyapi&amp;utm_medium=referral" target="_blank" rel="noopener">{author}</a> / '
-                f'<a href="https://unsplash.com/?utm_source=akiyapi&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>')
+                '</figure>')
     groups = "".join(f'<div class="rows-group"><h2 class="rows-group__title">{e(gname)}</h2>'
                      f'{gfig(gkey)}'
                      f'{svc_rows([s for s in SERVICES if s["group"] == gkey])}</div>'
