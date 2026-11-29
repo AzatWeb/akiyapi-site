@@ -327,6 +327,11 @@ address { font-style: normal; }
 /* satır listesi (hizmetler / bölgeler) */
 .rows-group + .rows-group { margin-top: 72px; }
 .rows-group__title { margin-bottom: 8px; font-size: 1.7rem; }
+.rows-group__media { margin: 16px 0 24px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--cream); }
+.rows-group__img { width: 100%; height: 100%; object-fit: cover; }
+.rows-group__media--contain { background: #fff; border: 1px solid var(--line); }
+.rows-group__media--contain .rows-group__img { object-fit: contain; padding: 12px; }
+@media (min-width: 768px) { .rows-group__media { aspect-ratio: 21 / 8; } }
 .rows-group__desc { margin: 0 0 24px; color: var(--muted); }
 .rows { display: grid; gap: 12px; }
 @media (min-width: 768px) { .rows { grid-template-columns: 1fr 1fr; } }

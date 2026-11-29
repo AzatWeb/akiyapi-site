@@ -694,7 +694,13 @@ def page_services():
     hero = page_hero(crumbs, 'Mimarlık ve renovasyon <span class="accent">hizmetlerimiz</span>',
                      "Mimari proje, tadilat ve renovasyon, ruhsat işlemleri, anahtar teslim projeler ve gayrimenkul danışmanlığı.",
                      "Hizmetler", bg="trio-on", alt="Demir Trio Binası ön cephe")
-    groups = "".join(f'<div class="rows-group"><h2 class="rows-group__title">{e(gname)}</h2>{svc_rows([s for s in SERVICES if s["group"] == gkey])}</div>'
+    # Her ana grup için müşterinin kendi proje fotoğrafı
+    gimg = {"mimarlik": ("kesit", "Mimari proje: konutun 3D kesit modeli"),
+            "renovasyon": ("karma-1", "Renovasyonu tamamlanmış bina cephesi"),
+            "yapi": ("trio", "Zekeriyaköy'de konut projesinin 3D görselleştirmesi")}
+    groups = "".join(f'<div class="rows-group"><h2 class="rows-group__title">{e(gname)}</h2>'
+                     f'<figure class="rows-group__media{" rows-group__media--contain" if gkey == "mimarlik" else ""}">{img(gimg[gkey][0], gimg[gkey][1], sizes="(min-width: 1280px) 1104px, 100vw", cls="rows-group__img")}</figure>'
+                     f'{svc_rows([s for s in SERVICES if s["group"] == gkey])}</div>'
                      for gkey, gname in SERVICE_GROUPS)
     at = SVC["anahtar-teslim"]
     includes = "".join(f"<li>{e(x)}</li>" for x in at["includes"])

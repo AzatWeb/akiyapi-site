@@ -49,7 +49,7 @@
     const dots = $$(".hero__dot");
     const toggle = $("#hero-toggle");
     const caption = $("#hero-caption");
-    let current = 0, timer = null, userPaused = reduceMotion, hoverPaused = false;
+    let current = 0, timer = null, userPaused = false, hoverPaused = false;
 
     const load = (slide) => {
       $$("img[data-src]", slide).forEach((img) => {
@@ -76,17 +76,16 @@
       }
     };
     const tick = () => { if (!userPaused && !hoverPaused && !document.hidden) go(current + 1); };
-    const restart = () => { clearInterval(timer); timer = setInterval(tick, 6000); };
+    const restart = () => { clearInterval(timer); timer = setInterval(tick, 3500); };
     const renderToggle = () => {
       toggle?.classList.toggle("is-paused", userPaused);
       toggle?.setAttribute("aria-label", userPaused ? "Slaytı oynat" : "Slaytı duraklat");
     };
     toggle?.addEventListener("click", () => { userPaused = !userPaused; renderToggle(); restart(); });
     dots.forEach((d, i) => d.addEventListener("click", () => { go(i); restart(); }));
-    hero.addEventListener("mouseenter", () => (hoverPaused = true));
-    hero.addEventListener("mouseleave", () => (hoverPaused = false));
-    hero.addEventListener("focusin", () => (hoverPaused = true));
-    hero.addEventListener("focusout", () => (hoverPaused = false));
+    // yalnızca fareyle üzerine gelince duraklat (dokunmatikte takılı kalmasın)
+    hero.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hoverPaused = true; });
+    hero.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hoverPaused = false; });
     // dokunmatik kaydırma
     let x0 = null, y0 = null;
     hero.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
