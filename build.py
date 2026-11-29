@@ -552,7 +552,11 @@ def page_home():
 </section>'''
 
     mains = [s for s in SERVICES if s.get("main")]
-    cards = "".join(f'''<a class="svc-card reveal" href="{P_SVC}{s["slug"]}/">
+    covers = {"mimari-proje": ("svc-mimarlik", "Mimar, cetvel ve kalemle proje çizimi üzerinde çalışıyor"),
+              "tadilat-renovasyon": ("svc-renovasyon", "Renovasyon sırasında iç mekânda duvar ve tavan işleri"),
+              "anahtar-teslim": ("svc-yapi", "Geniş pencereli ve balkonlu, iki katlı modern konut")}
+    cards = "".join(f'''<a class="svc-card svc-card--cover reveal" href="{P_SVC}{s["slug"]}/">
+  <span class="svc-card__media">{img(covers[s["slug"]][0], covers[s["slug"]][1], sizes="(min-width: 1280px) 360px, (min-width: 768px) 33vw, 100vw", cls="svc-card__img")}</span>
   <span class="svc-card__icon">{icon(s["icon"])}</span>
   <h3>{e(s["name"])}</h3><p>{e(s["short"])}</p>
   <span class="svc-card__more">Detaylar <span aria-hidden="true">›</span></span></a>''' for s in mains)
