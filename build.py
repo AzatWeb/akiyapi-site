@@ -694,12 +694,17 @@ def page_services():
     hero = page_hero(crumbs, 'Mimarlık ve renovasyon <span class="accent">hizmetlerimiz</span>',
                      "Mimari proje, tadilat ve renovasyon, ruhsat işlemleri, anahtar teslim projeler ve gayrimenkul danışmanlığı.",
                      "Hizmetler", bg="trio-on", alt="Demir Trio Binası ön cephe")
-    # Her ana grup için müşterinin kendi proje fotoğrafı
-    gimg = {"mimarlik": ("kesit", "Mimari proje: konutun 3D kesit modeli"),
-            "renovasyon": ("karma-1", "Renovasyonu tamamlanmış bina cephesi"),
-            "yapi": ("trio", "Zekeriyaköy'de konut projesinin 3D görselleştirmesi")}
+    # Her ana grup için bir fotoğraf (Unsplash, ücretsiz lisans; yazar bilgisiyle)
+    gimg = {"mimarlik": ("svc-mimarlik", "Mimar, cetvel ve kalemle proje çizimi üzerinde çalışıyor", "Daniel McCullough", "d_mccullough"),
+            "renovasyon": ("svc-renovasyon", "Renovasyon sırasında iç mekânda duvar ve tavan işleri", "Milivoj Kuhar", "mimithecook"),
+            "yapi": ("svc-yapi", "Geniş pencereli ve balkonlu, iki katlı modern konut", "Willian Reis", "wriopomba")}
+    def gfig(gkey):
+        k, alt, author, handle = gimg[gkey]
+        return (f'<figure class="rows-group__media">{img(k, alt, sizes="(min-width: 1280px) 1104px, 100vw", cls="rows-group__img")}'
+                f'<figcaption class="rows-group__credit">Fotoğraf: <a href="https://unsplash.com/@{handle}?utm_source=akiyapi&amp;utm_medium=referral" target="_blank" rel="noopener">{author}</a> / '
+                f'<a href="https://unsplash.com/?utm_source=akiyapi&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>')
     groups = "".join(f'<div class="rows-group"><h2 class="rows-group__title">{e(gname)}</h2>'
-                     f'<figure class="rows-group__media{" rows-group__media--contain" if gkey == "mimarlik" else ""}">{img(gimg[gkey][0], gimg[gkey][1], sizes="(min-width: 1280px) 1104px, 100vw", cls="rows-group__img")}</figure>'
+                     f'{gfig(gkey)}'
                      f'{svc_rows([s for s in SERVICES if s["group"] == gkey])}</div>'
                      for gkey, gname in SERVICE_GROUPS)
     at = SVC["anahtar-teslim"]

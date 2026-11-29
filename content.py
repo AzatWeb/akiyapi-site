@@ -39,6 +39,10 @@ IMG = {
     "trio-c":     ("home3-4.png", 500, 600),
     "kesit":      ("home7-2.png", 1500, 750),
     "cizim":      ("home2-3.jpg", 636, 561),
+    # Unsplash (ücretsiz lisans) — Hizmetler sayfası grup görselleri
+    "svc-mimarlik":   ("svc-mimarlik.jpg", 1920, 1080),
+    "svc-renovasyon": ("svc-renovasyon.jpg", 1920, 1278),
+    "svc-yapi":       ("svc-yapi.jpg", 1920, 1080),
 }
 LOGO = "AKIYAPI-INSAAT.png"
 FAVICON = "cropped-AKIYAPI-INSAAT-FV-270x270.jpg"
